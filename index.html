@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anand Buildcon | Expert Construction & Consultation</title>
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-color: #ffcc00; /* Construction Yellow */
+            --secondary-color: #333333; /* Dark Gray */
+            --text-color: #555555;
+            --bg-color: #f4f4f4;
+            --white: #ffffff;
+            --trust-blue: #ffcc00; /* Adjusted for guide compatibility but matching theme */
+            --midnight-bg: #333333; /* Adjusted for guide compatibility */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--white);
+        }
+
+        /* Navigation */
+        header {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1541888086425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e6b800;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 60px 5%;
+            background-color: var(--bg-color);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border-bottom: 4px solid var(--primary-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        /* Premium Services & Blog Styles (Guide ke hisaab se) */
+        .premium-card {
+            background-color: var(--white);
+            border: 1px solid #e5e7eb;
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+            position: relative;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--primary-color);
+            color: var(--secondary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .btn-primary-custom {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            margin-top: auto;
+            transition: background 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary-custom:hover {
+            background-color: #1a1a1a;
+        }
+
+        .blog-section {
+            padding: 60px 5%;
+            background-color: var(--white);
+        }
+
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .blog-card {
+            border: 1px solid #f0f0f0;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            color: #888;
+            font-weight: bold;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .blog-card-title {
+            font-size: 1.4rem;
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        .blog-card-text {
+            color: var(--text-color);
+            margin-bottom: 20px;
+        }
+
+        /* Contact/Footer */
+        footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 10px 0;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h1>Anand Buildcon</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h2>Building Your Dreams on a Solid Foundation</h2>
+        <p>Expert consultation, robust structures, and stunning designs. We bring your vision to life with precision and quality.</p>
+        <a href="#contact" class="btn">Get an Estimate Today</a>
+    </section>
+
+    <!-- Core Services Section -->
+    <section id="services" class="services">
+        <h2 class="section-title">Our Core Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Expert Consultation</h3>
+                <p>Professional project management advisory, feasibility studies, and zoning law guidance to start your project right.</p>
+            </div>
+            <div class="service-card">
+                <h3>Foundation & Structure</h3>
+                <p>Deep excavation, piling, and advanced structural engineering to ensure the longevity and safety of your building.</p>
+            </div>
+            <div class="service-card">
+                <h3>Building Construction</h3>
+                <p>End-to-end turnkey construction services for residential, commercial, and industrial properties.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Services & Pricing Section (Guide ke hisaab se) -->
+    <section id="pricing" class="services" style="background-color: #eaeaea;">
+        <h2 class="section-title">Premium Services & Packages</h2>
+        <p style="margin-bottom: 40px;">Apne project ke liye best consultation packages book karein.</p>
+        
+        <div class="services-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+            
+            <!-- Product 1 -->
+            <div class="premium-card">
+                <span class="product-badge">Consultation</span>
+                <div class="text-center mb-4 mt-4">
+                    <h3 style="color: var(--midnight-bg); font-weight: 800;">Site Visit & Audit</h3>
+                </div>
+                <div class="mt-auto text-center">
+                    <p class="text-muted mb-4">Humari expert team aapki site visit karegi aur construction quality ki detailed report degi.</p>
+                    <h5 class="fw-bold mb-3" style="font-size: 1.8rem; color: var(--secondary-color);">₹4999.00</h5>
+                    <a href="#" class="btn-primary-custom w-100">Book Service Now</a>
+                </div>
+            </div>
+
+            <!-- Product 2: Video Course -->
+            <!-- Iske theek neeche aap naya service/product add kar sakte hain guide ki madad se -->
+            
+        </div>
+    </section>
+
+    <!-- Blog Section (Guide ke hisaab se) -->
+    <section id="blog" class="blog-section">
+        <h2 class="section-title" style="text-align: center;">Latest Construction Insights</h2>
+        <div class="blog-grid">
+            
+            <!-- Blog Post 1 -->
+            <div class="blog-card">
+                <div class="d-flex flex-column h-100">
+                    <span class="blog-date">26 March 2026 • Construction Tips</span>
+                    <h3 class="blog-card-title">Makaan Banane Ke 5 Zaruri Tips</h3>
+                    <p class="blog-card-text">Janiye ghar banate waqt kin baaton ka dhyan rakhna chahiye jisse aapka budget na bigde aur majbooti bani rahe.</p>
+                    <a href="#" class="mt-auto" style="color: var(--secondary-color); font-weight: bold; text-decoration: none;">Read Post &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Naya Blog Post yaha add karein -->
+
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Ready to start your project?</h2>
+        <p>Contact Anand Buildcon today for a consultation.</p>
+        <br>
+        <p>📞 Phone: +91 98765 43210</p>
+        <p>✉️ Email: info@anandbuildcon.in</p>
+        <p>🏢 Address: Construction Avenue, City : Satna, State : Madhya Pradesh, India</p>
+        <br>
+        <p>&copy; <span id="year"></span> Anand Buildcon. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+
+</body>
+</html>
